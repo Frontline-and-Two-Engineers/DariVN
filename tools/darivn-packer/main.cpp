@@ -22,8 +22,10 @@
 
 #include <iostream>
 #include <iomanip>
+#include <sstream>
 #include <string>
 #include <vector>
+#include <cstdint>
 #include <filesystem>
 #include <chrono>
 

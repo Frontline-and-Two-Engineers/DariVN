@@ -107,7 +107,23 @@ add_executable(DariVN
         external/GLAD/src/glad.c
 )
 
-find_package(ZLIB REQUIRED)
+find_package(ZLIB QUIET)
+if (NOT ZLIB_FOUND)
+    set(ZLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(
+            zlib
+            GIT_REPOSITORY https://github.com/madler/zlib.git
+            GIT_TAG        v1.3.1
+    )
+    FetchContent_MakeAvailable(zlib)
+    if (TARGET zlibstatic)
+        target_include_directories(zlibstatic PUBLIC
+                $<BUILD_INTERFACE:${zlib_SOURCE_DIR}>
+                $<BUILD_INTERFACE:${zlib_BINARY_DIR}>
+        )
+        add_library(ZLIB::ZLIB ALIAS zlibstatic)
+    endif()
+endif()
 
 target_include_directories(DariVN PRIVATE
         src/
@@ -130,7 +146,8 @@ elseif (WIN32)
     target_link_libraries(DariVN PRIVATE opengl32)
 elseif (UNIX)
     find_package(OpenGL REQUIRED)
-    target_link_libraries(DariVN PRIVATE OpenGL::GL ${CMAKE_DL_LIBS})
+    find_package(Threads REQUIRED)
+    target_link_libraries(DariVN PRIVATE OpenGL::GL Threads::Threads ${CMAKE_DL_LIBS})
 endif()
 
 # 4. Утилита сборки ассетов в архивы

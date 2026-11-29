@@ -152,9 +152,20 @@ void MainMenuState::render() {
     m_context.spriteRenderer->drawRect(glm::vec2(60.0f, 0.0f), glm::vec2(360.0f, 720.0f), glm::vec4(0.05f, 0.06f, 0.10f, 0.88f));
     m_context.spriteRenderer->drawRect(glm::vec2(420.0f, 0.0f), glm::vec2(3.0f, 720.0f), glm::vec4(0.35f, 0.55f, 0.95f, 0.6f));
 
-    // 3. Название игры и подзаголовок из локализации
-    m_context.textRenderer->renderText(LOC("menu.title"), 100.0f, 130.0f, 1.5f, glm::vec4(0.95f, 0.95f, 1.0f, 1.0f));
-    m_context.textRenderer->renderText(LOC("menu.subtitle"), 100.0f, 195.0f, 0.75f, glm::vec4(0.45f, 0.65f, 1.0f, 0.9f));
+    // 3. Название игры и подзаголовок (приоритет у config.vn, фолбэк на локализацию)
+    std::string menuTitle = Config::has("menu.title")
+        ? Localization::resolve(Config::getString("menu.title"))
+        : LOC("menu.title");
+    std::string menuSubtitle = Config::has("menu.subtitle")
+        ? Localization::resolve(Config::getString("menu.subtitle"))
+        : LOC("menu.subtitle");
+
+    if (!menuTitle.empty()) {
+        m_context.textRenderer->renderText(menuTitle, 100.0f, 130.0f, 1.5f, glm::vec4(0.95f, 0.95f, 1.0f, 1.0f));
+    }
+    if (!menuSubtitle.empty()) {
+        m_context.textRenderer->renderText(menuSubtitle, 100.0f, 195.0f, 0.75f, glm::vec4(0.45f, 0.65f, 1.0f, 0.9f));
+    }
 
     // 4. Отрисовка кнопок меню
     for (auto& btn : m_buttons) {

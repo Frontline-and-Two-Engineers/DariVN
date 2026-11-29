@@ -8,6 +8,8 @@ window.width = 1280
 window.height = 720
 window.vsync = true
 
+menu.title = "{color=#60a5fa}Dari{/color}{color=#f59e0b}VN{/color}"
+menu.subtitle = "{i}Visual Novel Engine{/i}"
 menu.background = "assets/textures/backgrounds/classroom.jpg"
 
 font.path = "assets/fonts/roboto.ttf"

@@ -19,8 +19,10 @@
 
 #include "ExpressionEvaluator.hpp"
 #include <cctype>
+#include <cmath>
 #include <iostream>
 #include <iomanip>
+#include <sstream>
 
 // ==============================================================================
 // ScriptValue Implementation

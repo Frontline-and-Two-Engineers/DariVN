@@ -38,6 +38,8 @@ window.width = 1280
 window.height = 720
 window.vsync = true
 
+menu.title = "{color=#60a5fa}Dari{/color}{color=#f59e0b}VN{/color}"
+menu.subtitle = "{i}Visual Novel Engine{/i}"
 menu.background = "assets/textures/backgrounds/classroom.jpg"
 menu.music = "assets/audio/bgm/menu_theme.mp3"
 menu.shader = ""
@@ -81,6 +83,8 @@ ui.click_sound = "assets/audio/sfx/click.wav"
 
 | Параметр | Тип | Описание |
 |---|---|---|
+| `menu.title` | `string` | Заголовок игры на экране главного меню. Поддерживает Rich-Text теги (например, `{color=...}`) и ключи локализации (`@menu.title`, `{loc=...}`). Если параметр не указан, берётся значение `menu.title` из текущей локали. |
+| `menu.subtitle` | `string` | Подзаголовок под названием игры в главном меню. Поддерживает Rich-Text теги и локализацию; оставьте пустым `""`, чтобы скрыть. Если параметр не указан, используется `menu.subtitle` из локали. |
 | `menu.background` | `string` | Путь к изображению фона главного меню (`.jpg` или `.png`). |
 | `menu.music` | `string` | Путь к фоновому треку, играющему в главном меню игры. |
 | `menu.shader` | `string` | Идентификатор кастомного шейдера, накладываемого на фон меню (например, `art` или `wave`). Оставьте пустым `""` для стандартного отображения. |

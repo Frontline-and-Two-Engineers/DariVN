@@ -26,6 +26,7 @@
 #include <string_view>
 #include <memory>
 #include <vector>
+#include <cstdint>
 #include <glm/glm.hpp>
 
 class Shader;

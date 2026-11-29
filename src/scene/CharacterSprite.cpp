@@ -24,6 +24,7 @@
 #include "resource/ResourceManager.hpp"
 
 #include <algorithm>
+#include <cmath>
 
 CharacterSprite::CharacterSprite(std::string name, glm::vec2 size)
     : m_name(std::move(name)), m_size(size), m_targetHeight(size.y) {}

@@ -21,6 +21,7 @@
 #include "Shader.hpp"
 #include <glad/glad.h>
 #include <iostream>
+#include <algorithm>
 
 RenderPipeline::RenderPipeline(int virtualWidth, int virtualHeight)
     : m_virtualWidth(virtualWidth), m_virtualHeight(virtualHeight) {

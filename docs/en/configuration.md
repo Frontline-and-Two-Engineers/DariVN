@@ -38,6 +38,8 @@ window.width = 1280
 window.height = 720
 window.vsync = true
 
+menu.title = "{color=#60a5fa}Dari{/color}{color=#f59e0b}VN{/color}"
+menu.subtitle = "{i}Visual Novel Engine{/i}"
 menu.background = "assets/textures/backgrounds/classroom.jpg"
 menu.music = "assets/audio/bgm/menu_theme.mp3"
 menu.shader = ""
@@ -81,6 +83,8 @@ ui.click_sound = "assets/audio/sfx/click.wav"
 
 | Parameter | Type | Description |
 |---|---|---|
+| `menu.title` | `string` | Title text displayed on the main menu screen. Supports rich-text tags (e.g. `{color=...}`) and localization keys (`@menu.title`, `{loc=...}`). If omitted, falls back to `menu.title` from the active locale. |
+| `menu.subtitle` | `string` | Subtitle text rendered below the main menu title. Supports rich-text tags and localization; set to `""` to hide. If omitted, falls back to `menu.subtitle` from the active locale. |
 | `menu.background` | `string` | Path to the background image for the title screen (`.jpg` or `.png`). |
 | `menu.music` | `string` | Background music track played in the main menu. |
 | `menu.shader` | `string` | Optional shader ID applied to the title background (e.g. `art` or `wave`). Leave empty `""` for standard display. |
