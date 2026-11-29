@@ -2,6 +2,9 @@ name: Build & Release
 
 on:
   push:
+    branches:
+      - main
+      - dev
     tags:
       - 'v*'
   workflow_dispatch:
